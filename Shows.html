@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Shows — Theatre Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;background:#f6f7fb;margin:0;padding:20px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+    .card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,40,0.04)}
+    h4{margin:0 0 8px 0}
+    small{color:#6b7280}
+    a{color:#2b6cb0;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <a href="index.html">← Dashboard</a>
+      <h2 style="display:inline-block;margin-left:12px">Shows</h2>
+    </div>
+    <a href="show-detail.html" style="background:#2b6cb0;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none">Create New Show</a>
+  </div>
+
+  <section class="list" id="shows-list">
+    <!-- cards injected by JS -->
+  </section>
+
+  <script>
+    const shows = [
+      { id:1, title:"The Phantom Play", date:"2025-10-10 19:30", auditorium:"Main Hall", seats:40 },
+      { id:2, title:"Comedy Night", date:"2025-10-11 20:00", auditorium:"Studio B", seats:30 },
+      { id:3, title:"Classical Dance", date:"2025-10-12 18:00", auditorium:"Main Hall", seats:50 },
+      { id:4, title:"Children's Matinee", date:"2025-10-13 11:00", auditorium:"Studio C", seats:24 }
+    ];
+
+    const container = document.getElementById('shows-list');
+    shows.forEach(s => {
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.innerHTML = `
+        <h4>${s.title}</h4>
+        <div><small>${s.date} · ${s.auditorium}</small></div>
+        <div style="margin-top:10px"><small>Seats: ${s.seats}</small></div>
+        <div style="margin-top:12px">
+          <a href="show-detail.html?id=${s.id}">View & Book</a>
+        </div>
+      `;
+      container.appendChild(el);
+    });
+  </script>
+</body>
+</html>

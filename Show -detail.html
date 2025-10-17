@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Show Detail — Book Seats</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:system-ui,Arial,Helvetica;background:#f6f7fb;margin:0;padding:18px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .wrap{display:flex;gap:18px;align-items:flex-start}
+    .left{flex:1}
+    .right{width:320px}
+    .seatmap{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,40,0.04)}
+    .row{display:flex;gap:8px;margin-bottom:8px}
+    .seat{width:36px;height:36px;border-radius:6px;border:1px solid #e6eef8;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .seat.selected{background:#2b6cb0;color:#fff}
+    .seat.booked{background:#f2f4f7;color:#9aa2b2;cursor:not-allowed}
+    form{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,40,0.04)}
+    label{display:block;margin-top:8px;font-size:13px;color:#374151}
+    input[type="text"],input[type="email"]{width:100%;padding:8px;border-radius:6px;border:1px solid #e5e7eb;margin-top:6px}
+    button{margin-top:12px;padding:10px 12px;border-radius:8px;border:0;background:#2b6cb0;color:white;cursor:pointer}
+    .legend{display:flex;gap:10px;margin-top:10px}
+    .legend div{display:flex;gap:6px;align-items:center}
+    .box{width:14px;height:14px;border-radius:3px}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div><a href="shows.html">← Back to shows</a></div>
+    <div><strong>The Phantom Play — Main Hall</strong></div>
+  </div>
+
+  <div class="wrap">
+    <div class="left">
+      <div class="seatmap" id="seatmap">
+        <h3 style="margin:0 0 10px 0">Select seats</h3>
+        <div id="rows"></div>
+        <div class="legend">
+          <div><span class="box" style="background:#2b6cb0"></span> Selected</div>
+          <div><span class="box" style="background:#f2f4f7;border:1px solid #ddd"></span> Available</div>
+          <div><span class="box" style="background:#f3f4f6"></span> Booked</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="right">
+      <form id="booking-form">
+        <h4 style="margin:0 0 6px 0">Booking</h4>
+        <div><small>Show: The Phantom Play</small></div>
+        <div style="margin-top:10px">
+          <label>Selected seats</label>
+          <div id="selected-seats">None</div>
+          <div style="margin-top:8px"><strong>Total: ₹<span id="total">0</span></strong></div>
+        </div>
+
+        <label>Customer name</label>
+        <input type="text" id="cust-name" placeholder="First Last" required />
+
+        <label>Email</label>
+        <input type="email" id="cust-email" placeholder="name@example.com" required />
+
+        <label>Phone</label>
+        <input type="text" id="cust-phone" placeholder="98765xxxxx" />
+
+        <button type="submit">Confirm Booking</button>
+        <div id="msg" style="margin-top:8px;color:green"></div>
+      </form>
+    </aside>
+  </div>
+
+  <script>
+    // Configuration
+    const rows = ['A','B','C','D','E'];
+    const cols = 8;
+    const pricePerSeat = 120;
+
+    // Simulate some already-booked seats
+    const bookedSeats = new Set(['A1','A2','B4','C6']);
+
+    // State
+    const selected = new Set();
+
+    // Build seat map
+    const rowsContainer = document.getElementById('rows');
+    rows.forEach(r => {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'row';
+      for(let c=1;c<=cols;c++){
+        const id = `${r}${c}`;
+        const btn = document.createElement('button');
+        btn.className = 'seat';
+        btn.textContent = c;
+        btn.dataset.seat = id;
+        if(bookedSeats.has(id)) btn.classList.add('booked'), btn.disabled = true;
+        btn.addEventListener('click', () => toggleSeat(id, btn));
+        rowEl.appendChild(btn);
+      }
+      const label = document.createElement('div');
+      label.style.minWidth='28px';
+      label.style.marginLeft='8px';
+      label.style.color='#374151';
+      label.textContent = r;
+      rowEl.appendChild(label);
+      rowsContainer.appendChild(rowEl);
+    });
+
+    function toggleSeat(seatId, btn){
+      if(selected.has(seatId)){
+        selected.delete(seatId);
+        btn.classList.remove('selected');
+      } else {
+        selected.add(seatId);
+        btn.classList.add('selected');
+      }
+      refreshSelection();
+    }
+
+    function refreshSelection(){
+      const sel = Array.from(selected).sort();
+      document.getElementById('selected-seats').textContent = sel.length ? sel.join(', ') : 'None';
+      document.getElementById('total').textContent = sel.length * pricePerSeat;
+    }
+
+    // Booking form (demo)
+    document.getElementById('booking-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      if(selected.size === 0){ alert('Select one or more seats'); return; }
+      // In real app: POST to /api/bookings with showId, customer, seats
+      const booking = {
+        show: 'The Phantom Play',
+        seats: Array.from(selected),
+        total: selected.size * pricePerSeat,
+        customer: { name, email, phone }
+      };
+      // Demo confirmation
+      document.getElementById('msg').textContent = `Booked ${booking.seats.length} seats. (Demo only)`;
+      // mark as booked locally
+      booking.seats.forEach(s => {
+        // find button and disable
+        const btn = document.querySelector(`[data-seat="${s}"]`);
+        if(btn){ btn.classList.remove('selected'); btn.classList.add('booked'); btn.disabled = true; }
+      });
+      selected.clear();
+      refreshSelection();
+      // Optionally store booking to localStorage for demo listing
+      const hist = JSON.parse(localStorage.getItem('demoBookings')||'[]');
+      hist.push(booking);
+      localStorage.setItem('demoBookings', JSON.stringify(hist));
+    });
+
+    // initialize
+    refreshSelection();
+  </script>
+</body>
+</html>

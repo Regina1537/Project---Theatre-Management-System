@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Theatre Management System</title>
+  <style>
+    :root{
+      --bg: #f4f7fb;
+      --card:#fff;
+      --accent:#2b6cb0;
+      --muted:#6b7280;
+      --danger:#ef4444;
+      --success:#10b981;
+    }
+    body{font-family:Inter,system-ui,Arial;background:var(--bg);margin:0;padding:24px;color:#111}
+    header{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+    .hero{display:grid;gap:21px;align-items:first baseline;
+    size: 100vh;}
+    .theatre-img{width:140px;height:90px;border-radius:8px;object-fit:cover;box-shadow:0 8px 24px rgba(20,20,40,0.08)}
+    h1{font-size:20px;margin:0}
+    .muted{color:var(--muted);font-size:13px}
+    .layout{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 8px 18px rgba(20,20,40,0.04)}
+    form .row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+    label{font-size:13px;color:#334155;margin-bottom:6px;display:block}
+    input[type="text"], input[type="number"], select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;font-size:14px}
+    button{padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+    button.secondary{background:#6b7280}
+    button.danger{background:var(--danger)}
+    .flex{display:flex;gap:10px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px;text-align:left;border-bottom:1px solid #f2f4f7;font-size:14px}
+    th{background:#f8fafc;color:#0f172a}
+    .badge{padding:6px 8px;border-radius:8px;font-weight:600;font-size:13px}
+    .confirmed{background:rgba(16,185,129,0.12);color:var(--success)}
+    .cancelled{background:rgba(239,68,68,0.08);color:var(--danger)}
+    .actions button{padding:6px 8px;font-size:13px}
+    .small{font-size:13px;color:var(--muted)}
+    @media (max-width:920px){ .layout{grid-template-columns:1fr} .theatre-img{width:120px;height:80px} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎭 Theatre Management System</h1>
+  </header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#booking">Book Tickets</a>
+    <a href="#list">Customer List</a>
+  </nav>
+
+  <!-- Admin Login -->
+  <section id="login">
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <input type="text" id="adminUser" placeholder="Admin Username" required />
+      <input type="password" id="adminPass" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h2>Welcome to Our Theatre</h2>
+    <p>Experience world-class entertainment at your favorite theatre. Book your tickets easily and enjoy the latest shows in style.</p>
+    <img src="https://i.pinimg.com/736x/8b/3d/92/8b3d9228643f1de955a875ebc692458d.jpg" width="800" alt="Theatre Image" /> <br>
+    <img src="https://i.pinimg.com/736x/ff/49/36/ff49367954f6a68f29c13193865683e1.jpg" width="800" height="400" alt="PVR Tickets">
+    <h3>Current Shows</h3>
+    <ul>
+      <li>🎬 Moonlight Symphony — 6:30 PM</li>
+      <li>🎭 Phantom Nights — 8:30 PM</li>
+      <li>🎤 Music Mania — 9:30 PM</li>
+    </ul>
+  </section>
+
+<!-- Booking Form -->
+<section id="booking">
+  <h2>Book Your Tickets</h2>
+  <form id="bookingForm">
+    <input type="text" id="ticket_id" placeholder="Ticket ID" required />
+    <input type="text" id="customer_name" placeholder="Customer Name" required />
+    <input type="text" id="customer_mobileNo" placeholder="Mobile Number" required />
+    <input type="number" id="number_of_tickets" placeholder="Number of Tickets" required />
+    <select id="theatre_name">
+      <option value="">Select Theatre</option>
+      <option value="PVR Cinemas">PVR Cinemas</option>
+      <option value="INOX">INOX</option>
+      <option value="Cinepolis">Cinepolis</option>
+    </select>
+    <select id="show_time">
+      <option value="">Select Show Time</option>
+      <option value="6:30 PM">6:30 PM</option>
+      <option value="8:30 PM">8:30 PM</option>
+      <option value="9:30 PM">9:30 PM</option>
+    </select>
+    <button type="submit">Confirm Booking</button>
+    <button type="reset" style="background:red;">Cancel Booking</button>
+  </form>
+</section>
+
+<!-- Booking List -->
+<section id="list">
+  <h2>Customer Booking List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ticket ID</th>
+        <th>Customer Name</th>
+        <th>Mobile No</th>
+        <th>No. of Seats</th>
+        <th>Theatre</th>
+        <th>Show Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>T1001</td>
+        <td>Regina</td>
+        <td>9876543210</td>
+        <td>2</td>
+        <td>PVR Cinemas</td>
+        <td>6:30 PM</td>
+        <td>✅ Confirmed</td>
+      </tr>
+      <tr>
+        <td>T1002</td>
+        <td>John</td>
+        <td>9999988888</td>
+        <td>3</td>
+        <td>INOX</td>
+        <td>8:30 PM</td>
+        <td>❌ Cancelled</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<header>🎬 PVR Cinemas - Canteen Management System</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="#order">Place Order</a>
+  <a href="#orders">Orders List</a>
+</nav>
+
+<!-- Home -->
+<section id="home">
+  <h2>Welcome to PVR Cinemas Canteen</h2>
+  <p>Enjoy your movie with delicious snacks and drinks from our canteen. Fast, fresh, and made to delight!</p>
+  <img src="https://i.pinimg.com/736x/86/ea/5a/86ea5a200f40750ec5ec8e066ed30fec.jpg" alt="Canteen Image">
+  <h3> Choose PVR Canteen</h3>
+  <ul>
+    <li>🍿 Freshly made popcorn and snacks</li>
+    <li>🥤 Chilled beverages & mocktails</li>
+    <li>🍔 Hot food served quickly during intervals</li>
+    <li>💳 Easy digital payment options</li>
+  </ul>
+</section>
+
+<!-- Menu -->
+<section id="menu">
+  <h2>🍔 Canteen Menu</h2>
+  <ul class="menu">
+    <li>🍿 Popcorn (Regular / Large)</li>
+    <li>🥤 Soft Drinks (Coke, Pepsi, Sprite)</li>
+    <li>🌭 Hot Dogs</li>
+    <li>🍕 Pizza Slices</li>
+    <li>🍫 Chocolate Bars</li>
+    <li>🧁 Cupcakes</li>
+  </ul>
+</section>
+
+<!-- Order Form -->
+<section id="order">
+  <h2>📝 Place Your Order</h2>
+  <form id="orderForm">
+    <input type="text" id="order_id" placeholder="Order ID" required>
+    <input type="text" id="customer_name" placeholder="Customer Name" required>
+    <select id="item_name" required>
+      <option value="">Select Item</option>
+      <option value="Popcorn">Popcorn</option>
+      <option value="Soft Drink">Soft Drink</option>
+      <option value="Hot Dog">Hot Dog</option>
+      <option value="Pizza Slice">Pizza Slice</option>
+      <option value="Chocolate Bar">Chocolate Bar</option>
+      <option value="Cupcake">Cupcake</option>
+    </select>
+    <input type="number" id="quantity" placeholder="Quantity" min="1" required>
+    <button type="submit">Confirm Order</button>
+    <button type="reset" style="background:red;">Cancel</button>
+  </form>
+</section>
+
+<!-- Orders List -->
+<section id="orders">
+  <h2>📋 Customer Orders List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer Name</th>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>C1001</td>
+        <td>Regina</td>
+        <td>Popcorn</td>
+        <td>2</td>
+        <td>✅ Confirmed</td>
+      </tr>
+      <tr>
+        <td>C1002</td>
+        <td>Esther</td>
+        <td>Icecream</td>
+        <td>2</td>
+        <td>✅ Confirmed</td>
+      </tr>
+      <tr>
+        <td>A1017</td>
+        <td>Samuel</td>
+        <td>Egg pupps</td>
+        <td>4</td>
+        <td>✅ Confirmed</td>
+      </tr>
+      <tr>
+        <td>A1018</td>
+        <td>Lawrence</td>
+        <td>Chicken Pupps</td>
+        <td>2</td>
+        <td>✅ Confirmed</td>
+      </tr>
+      <tr>
+        <td>A1022</td>
+        <td>Petriziya</td>
+        <td>Chicken Pupps and Falooda icecream</td>
+        <td>2</td>
+        <td>✅ Confirmed</td>
+      </tr>
+      <tr>
+        <td>C1003</td>
+        <td>John</td>
+        <td>Pizza Slice</td>
+        <td>1</td>
+        <td>❌ Cancelled</td>
+      </tr>
+      <tr>
+        <td>A1019</td>
+        <td>joel</td>
+        <td>Pizza and Hot chips</td>
+        <td>2</td>
+        <td>❌ Cancelled</td>
+      </tr>
+      <tr>
+        <td>C1095</td>
+        <td>Joshuwa</td>
+        <td>cool drinks-Pepsi</td>
+        <td>2</td>
+        <td>❌ Cancelled</td>
+      </tr>
+      <tr>
+        <td>C10096</td>
+        <td>Regina</td>
+        <td>Slice and Egg pupps</td>
+        <td>1</td>
+        <td>❌ Cancelled</td>
+      </tr>
+      <tr>
+        <td>C10097</td>
+        <td>Joseph</td>
+        <td>Falooda Gelly Icecream</td>
+        <td>1</td>
+        <td>❌ Cancelled</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<header>
+    <div class="hero">
+        <img class="theatre-img" id="theatreImage" src="https://i.pinimg.com/736x/b2/d4/b3/b2d4b3972d9b57e250a5f23b7564fafb.jpg"width="500" height="500" alt="Theatre">
+        <div> <br>
+
+    <div class="Tamil Movie">
+                <img class="Movie-img" id="MovieImage" src="https://i.pinimg.com/736x/f0/57/c6/f057c6aadc69ea255942d27a34a16430.jpg" width="300" height="300"alt="Tamil Movie">
+                <div> <br>
+<div class="Tamil Movie">
+     <img class="Movie-img" id="MovieImage" src="https://i.pinimg.com/736x/3c/17/e1/3c17e1f833269df6c1e099b10c358033.jpg" width="300" height="300"alt="Tamil Movie">
+    <div>
+        <div class="Tamil Movie">
+            <img class="Movie-img" id="MovieImage" src="https://i.pinimg.com/736x/4c/b0/20/4cb0200b3181ef98cc5f9d65176df828.jpg" width="300" height="300"alt="Tamil Movie">
+           <div> <br>
+    
+      <h1 id="theatreName"> AGS CINEMAS Theatre</h1>
+      <div class="muted">Manage shows, tickets and bookings</div>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Left: Shows + Confirmed bookings -->
+  <section class="card">
+    <h3 style="margin:0 0 10px 0">Shows & Confirmed Bookings</h3>
+
+    <!-- Shows list -->
+    <div style="margin-bottom:12px">
+      <label for="showSelect">Select Show</label>
+      <select id="showSelect">
+        <!-- injected -->
+      </select>
+      <select name="Tamil Movie" id="Time">
+      <option value="Show 1"> Thalaiven Thalaivee - Time 4.30pm</option>
+      <option value="Show 2"> Leo - Time 1.30pm</option>
+      <option value="Show 3"> Romeo Jullet - Time 7.30pm</option>
+      <option value="Show 4"> Idly kadai - Time 9.30Am</option>
+      <option value="Show 5"> GOOD BAD UGLY- Time 10.30Am</option>
+      </Select>
+      <div class="small" style="margin-top:6px">Choose a show to create bookings for.</div>
+    </div>
+
+    <!-- Confirmed Bookings Table -->
+    <div>
+      <h4 style="margin:12px 0 8px 0">Confirmed Bookings</h4>
+      <table id="bookingsTable" aria-live="polite">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ticket ID</th>
+            <th>Customer ID</th>
+            <th>No. Seats</th>
+            <th>Show</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tr>
+            <th>1</th>
+            <th>T-1985129</th>
+            <th>CUST-4568541</th>
+            <th> 4</th>
+            <th>S001</th>
+            <th>Confirmed</th>
+            <th> Cancel </th>
+          </tr>
+          <tr>
+            <th>2</th>
+            <th>T-1985130</th>
+            <th>CUST-4568542</th>
+            <th> 2</th>
+            <th>S003</th>
+            <th>Confirmed</th>
+            <th> Cancel </th>
+          </tr>
+          <tr>
+            <th>7</th>
+            <th>TT-1985135</th>
+            <th>CUST-4568547</th>
+            <th> 4</th>
+            <th>S004</th>
+            <th> Cancelled</th>
+            <th> ReStore </th>
+          </tr>
+          <tr>
+            <th>11</th>
+            <th>T-1985139</th>
+            <th>CUST-4568551</th>
+            <th> 2</th>
+            <th>S002</th>
+            <th> Cancelled</th>
+            <th> ReStore </th>
+          </tr>
+        </thead>
+        <tbody id="bookingsBody">
+          <!-- rows -->
+        </tbody>
+      </table>
+      <div id="noBookingsMsg" class="small" style="display:none;margin-top:10px">No confirmed bookings yet.</div>
+    </div>
+  </section>
+
+  <!-- Right: Booking Form -->
+  <aside class="card">
+    <h3 style="margin:0 0 12px 0">New Booking</h3>
+
+    <form id="bookingForm" onsubmit="return false;">
+      <div class="row">
+        <div style="flex:1">
+          <label for="ticketId">Ticket ID</label>
+          <input type="text" id="ticketId" placeholder="Auto-generated or enter" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div style="flex:1">
+          <label for="customerId">Customer ID</label>
+          <input type="text" id="customerId" placeholder="Customer unique id (eg. CUST123)" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div style="flex:1">
+          <label for="numSeats">Number of Seats</label>
+          <input type="number" id="numSeats" min="1" max="20" value="1" required />
+        </div>
+      </div>
+
+      <div style="margin-top:8px" class="flex">
+        <button id="confirmBtn">Confirm Booking</button>
+        <button id="cancelBtn" class="secondary" type="button">Cancel Booking</button>
+      </div>
+
+      <p id="formMsg" class="small" style="margin-top:12px;display:none"></p>
+    </form>
+
+    <hr style="margin:14px 0">
+
+    <div>
+      <h4 style="margin:0 0 8px 0">Quick actions</h4>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="genTicketBtn" class="secondary" type="button">Generate Ticket ID</button>
+        <button id="clearAllBtn" class="danger" type="button">Clear All (Local Demo)</button>
+      </div>
+      <div class="small" style="margin-top:8px">Note: This demo stores bookings in localStorage. Replace storage with fetch() to `/api/bookings` for real backend integration.</div>
+    </div>
+  </aside>
+</main>
+
+<div class="footer">
+  &copy; 2025 Theatre Management System | All Rights Reserved
+</div>
+
+<script>
+/*
+  Demo booking manager
+  Fields:
+    - ticket_id
+    - customer_id
+    - number_of_seats
+    - show (selected)
+    - status: "confirmed" or "cancelled"
+  Storage: localStorage key 'theatreBookings'
+  To integrate with backend: replace localStorage reads/writes with fetch() to your API endpoints.
+*/
+
+// sample shows - replace with fetch('/api/shows') if needed
+const sampleShows = [
+  { id: 'S001', title: 'Romeo & Juliet — Evening', time: '19:30' },
+  { id: 'S002', title: 'The Phantom of the Opera', time: '20:00' },
+  { id: 'S003', title: 'Comedy Night Live', time: '18:00' }
+];
+
+const STORAGE_KEY = 'theatreBookings_v1';
+
+const el = {
+  showSelect: document.getElementById('showSelect'),
+  bookingsBody: document.getElementById('bookingsBody'),
+  noBookingsMsg: document.getElementById('noBookingsMsg'),
+  ticketId: document.getElementById('ticketId'),
+  customerId: document.getElementById('customerId'),
+  numSeats: document.getElementById('numSeats'),
+  confirmBtn: document.getElementById('confirmBtn'),
+  cancelBtn: document.getElementById('cancelBtn'),
+  genTicketBtn: document.getElementById('genTicketBtn'),
+  clearAllBtn: document.getElementById('clearAllBtn'),
+  formMsg: document.getElementById('formMsg')
+};
+
+function initShows(){
+  el.showSelect.innerHTML = '';
+  sampleShows.forEach(s=>{
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = `${s.title} (${s.time})`;
+    el.showSelect.appendChild(opt);
+  });
+}
+
+// simple ticket id generator: T- + timestamp last 6
+function genTicketId(){
+  const ts = Date.now().toString();
+  return 'T-' + ts.slice(-6);
+}
+
+function loadBookings(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  try {
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){
+    console.error('Invalid stored bookings', e);
+    return [];
+  }
+}
+
+function saveBookings(list){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function renderBookings(){
+  const bookings = loadBookings();
+  el.bookingsBody.innerHTML = '';
+  if (bookings.length === 0){
+    el.noBookingsMsg.style.display = 'block';
+    return;
+  } else {
+    el.noBookingsMsg.style.display = 'none';
+  }
+
+  bookings.forEach((b, idx) => {
+    const tr = document.createElement('tr');
+    const statusClass = b.status === 'confirmed' ? 'confirmed' : 'cancelled';
+    tr.innerHTML = `
+      <td>${idx+1}</td>
+      <td>${escapeHtml(b.ticket_id)}</td>
+      <td>${escapeHtml(b.customer_id)}</td>
+      <td>${b.number_of_seats}</td>
+      <td>${escapeHtml(b.show_id)}</td>
+      <td><span class="badge ${statusClass}">${capitalize(b.status)}</span></td>
+      <td class="actions">
+        ${b.status==='confirmed' 
+          ? `<button data-idx="${idx}" class="cancelRowBtn">Cancel</button>`
+          : `<button data-idx="${idx}" class="restoreRowBtn">Restore</button>`
+        }
+      </td>
+    `;
+    el.bookingsBody.appendChild(tr);
+  });
+
+  // attach handlers for cancel/restore
+  document.querySelectorAll('.cancelRowBtn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      const i = Number(e.currentTarget.dataset.idx);
+      cancelBooking(i);
+    });
+  });
+  document.querySelectorAll('.restoreRowBtn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      const i = Number(e.currentTarget.dataset.idx);
+      restoreBooking(i);
+    });
+  });
+}
+
+function escapeHtml(str=''){ return String(str).replace(/[&<>"']/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s])); }
+function capitalize(s=''){ return String(s).charAt(0).toUpperCase() + String(s).slice(1); }
+
+function confirmBooking(){
+  const ticket = (el.ticketId.value || '').trim() || genTicketId();
+  const customer = (el.customerId.value || '').trim();
+  const seats = Number(el.numSeats.value) || 1;
+  const showId = el.showSelect.value;
+
+  if(!customer){
+    showFormMsg('Customer ID is required', true); return;
+  }
+  if(!showId){
+    showFormMsg('Select a show', true); return;
+  }
+  if(seats < 1){
+    showFormMsg('Number of seats must be at least 1', true); return;
+  }
+
+  // Create booking
+  const bookings = loadBookings();
+  // prevent duplicate ticket ids
+  if(bookings.some(b => b.ticket_id === ticket)){
+    showFormMsg('Ticket ID already exists. Generate a new one.', true); return;
+  }
+
+  const newBooking = {
+    ticket_id: ticket,
+    customer_id: customer,
+    number_of_seats: seats,
+    show_id: showId,
+    status: 'confirmed',
+    created_at: new Date().toISOString()
+  };
+
+  bookings.push(newBooking);
+  saveBookings(bookings);
+  renderBookings();
+  showFormMsg('Booking confirmed ✅', false);
+  // reset form inputs except ticketId (leave for reuse)
+  el.ticketId.value = '';
+  el.customerId.value = '';
+  el.numSeats.value = 1;
+
+  // If you have a backend, replace the localStorage save with:
+  // fetch('/api/bookings', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(newBooking) })
+  //   .then(r=>r.json()).then(...).catch(...)
+}
+
+function cancelBooking(index){
+  const bookings = loadBookings();
+  if(!bookings[index]) return;
+  // mark cancelled
+  bookings[index].status = 'cancelled';
+  bookings[index].cancelled_at = new Date().toISOString();
+  saveBookings(bookings);
+  renderBookings();
+  showFormMsg(`Booking ${bookings[index].ticket_id} cancelled`, false);
+
+  // For backend: call DELETE or PATCH endpoint
+  // fetch(`/api/bookings/${bookings[index].ticket_id}`, { method:'DELETE' })
+}
+
+function restoreBooking(index){
+  const bookings = loadBookings();
+  if(!bookings[index]) return;
+  bookings[index].status = 'confirmed';
+  delete bookings[index].cancelled_at;
+  saveBookings(bookings);
+  renderBookings();
+  showFormMsg(`Booking ${bookings[index].ticket_id} restored`, false);
+}
+
+function cancelBtnHandler(){
+  // Cancel the booking using Ticket ID entered in form (if exists)
+  const ticket = (el.ticketId.value||'').trim();
+  if(!ticket){ showFormMsg('Enter Ticket ID to cancel', true); return; }
+  const bookings = loadBookings();
+  const idx = bookings.findIndex(b => b.ticket_id === ticket);
+  if(idx === -1){ showFormMsg('Ticket ID not found', true); return; }
+  if(bookings[idx].status === 'cancelled'){ showFormMsg('Booking already cancelled', true); return; }
+  bookings[idx].status = 'cancelled';
+  bookings[idx].cancelled_at = new Date().toISOString();
+  saveBookings(bookings);
+  renderBookings();
+  showFormMsg(`Booking ${ticket} cancelled`, false);
+
+  // For backend: call DELETE/PATCH endpoint
+  // fetch(`/api/bookings/${ticket}`, { method: 'PATCH', body: JSON.stringify({ status: 'cancelled' }) })
+}
+
+function showFormMsg(text, isError=false){
+  el.formMsg.style.display = 'block';
+  el.formMsg.style.color = isError ? 'var(--danger)' : 'var(--success)';
+  el.formMsg.textContent = text;
+  setTimeout(()=>{ el.formMsg.style.display='none'; }, 3500);
+}
+
+function clearAllDemo(){
+  if(!confirm('Clear all demo bookings from localStorage?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderBookings();
+  showFormMsg('All demo bookings cleared', false);
+}
+
+// init
+initShows();
+renderBookings();
+
+// event listeners
+el.genTicketBtn.addEventListener('click', ()=>{ el.ticketId.value = genTicketId(); });
+el.confirmBtn.addEventListener('click', confirmBooking);
+el.cancelBtn.addEventListener('click', cancelBtnHandler);
+el.clearAllBtn.addEventListener('click', clearAllDemo);
+
+// expose some funcs for debugging in console
+window._bm = {
+  loadBookings, saveBookings, renderBookings, genTicketId
+};
+
+// cancel by Ticket ID (from form)
+function cancelBooking(){
+  const ticket = (ticketIdEl.value || '').trim();
+  if(!ticket){ showFormMessage('Enter Ticket ID to cancel', true); return; }
+  const bookings = loadBookings();
+  const idx = bookings.findIndex(b => b.ticket_id === ticket);
+  if(idx === -1){ showFormMessage('Ticket ID not found', true); return; }
+  if(bookings[idx].status === 'Cancelled'){ showFormMessage('Booking already cancelled', true); return; }
+  bookings[idx].status = 'Cancelled';
+  bookings[idx].cancelled_at = new Date().toISOString();
+  saveBookings(bookings);
+  renderBookings();
+  showFormMessage(`Booking ${ticket} cancelled`, false);
+
+  // For backend: fetch PUT /api/bookings/:id/cancel (using id or ticket id)
+}
+
+// update status helper
+function updateStatus(idx, status){
+  const bookings = loadBookings();
+  if(!bookings[idx]) return;
+  bookings[idx].status = status;
+  if(status === 'Cancelled') bookings[idx].cancelled_at = new Date().toISOString();
+  else delete bookings[idx].cancelled_at;
+  saveBookings(bookings);
+  renderBookings();
+  showFormMessage(`Booking ${bookings[idx].ticket_id} ${status === 'Cancelled' ? 'cancelled' : 'restored'}`, false);
+}
+
+// admin modal handlers (demo)
+adminBtn.addEventListener('click', ()=> adminModal.style.display = 'flex');
+adminClose.addEventListener('click', ()=> adminModal.style.display = 'none');
+adminLoginBtn.addEventListener('click', ()=>{
+  // Demo stub: accept any credentials
+  adminMsg.style.display = 'block';
+  adminMsg.style.color = 'var(--ok)';
+  adminMsg.textContent = 'Logged in (demo). Admin features unlocked.';
+  setTimeout(()=> { adminMsg.style.display = 'none'; adminModal.style.display = 'none'; }, 1200);
+});
+
+// button handlers
+confirmBtn.addEventListener('click', confirmBooking);
+cancelBtn.addEventListener('click', cancelBooking);
+genBtn.addEventListener('click', ()=> ticketIdEl.value = genTicketId());
+goBookingBtn.addEventListener('click', ()=> window.scrollTo({top: document.body.scrollHeight/4, behavior:'smooth'}));
+
+// initial render
+initShows();
+renderBookings();
+
+</script>
+
+</body>
+</html>

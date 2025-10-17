@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theatre Management System - Ticket Booking</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .booking-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      width: 420px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2b1055;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #2b1055;
+      box-shadow: 0 0 4px #2b1055;
+    }
+
+    button {
+      width: 100%;
+      background-color: #2b1055;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #4a19a6;
+    }
+
+    .success-message, .error-message {
+      text-align: center;
+      font-weight: bold;
+      display: none;
+      margin-top: 15px;
+    }
+
+    .success-message { color: green; }
+    .error-message { color: red; }
+  </style>
+</head>
+<body>
+
+  <div class="booking-container">
+    <h2>🎫 Ticket Booking</h2>
+    <form id="bookingForm">
+      <div class="form-group">
+        <label for="ticketId">Ticket ID</</label>
+        <input type="text" id="ticketId" placeholder="Enter Ticket ID" required />
+      </div>
+
+      <div class="form-group">
+        <label for="customerName">Customer Name</label>
+        <input type="text" id="customerName" placeholder="Enter Full Name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="mobileNo">Mobile Number</label>
+        <input type="tel" id="mobileNo" placeholder="Enter Mobile Number" pattern="[0-9]{10}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="numTickets">Number of Tickets</label>
+        <input type="number" id="numTickets" min="1" max="10" required />
+      </div>
+
+      <button type="submit">Book Ticket</button>
+
+      <p class="success-message" id="successMsg">✅ Ticket Booked Successfully!</p>
+      <p class="error-message" id="errorMsg">❌ Failed to book ticket. Try again.</p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const bookingData = {
+        ticket_id: document.getElementById("ticketId").value,
+        customer_name: document.getElementById("customerName").value,
+        customer_mobileNo: document.getElementById("mobileNo").value,
+        number_of_tickets: document.getElementById("numTickets").value
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bookingData)
+        });
+
+        if (res.ok) {
+          document.getElementById("successMsg").style.display = "block";
+          document.getElementById("errorMsg").style.display = "none";
+          document.getElementById("bookingForm").reset();
+        } else {
+          document.getElementById("errorMsg").style.display = "block";
+          document.getElementById("successMsg").style.display = "none";
+        }
+      } catch (error) {
+        console.error(error);
+        document.getElementById("errorMsg").style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
