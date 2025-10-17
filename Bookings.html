@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bookings — Theatre Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:system-ui,Arial;background:#f6f7fb;margin:0;padding:18px}
+    .card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid #f2f4f7}
+    button{padding:6px 8px;border-radius:6px;border:0;background:#ef4444;color:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div><a href="index.html">← Dashboard</a></div>
+    <h2 style="margin:0">Bookings</h2>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>Show</th><th>Seats</th><th>Customer</th><th>Total</th><th></th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+  </div>
+
+  <script>
+    function load() {
+      const bookings = JSON.parse(localStorage.getItem('demoBookings') || '[]');
+      const tbl = document.getElementById('tbl');
+      tbl.innerHTML = '';
+      bookings.forEach((b, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${b.show}</td><td>${b.seats.join(', ')}</td><td>${b.customer.name||''}</td><td>₹${b.total}</td>
+          <td><button onclick="cancel(${i})">Cancel</button></td>`;
+        tbl.appendChild(tr);
+      });
+      if(bookings.length===0) tbl.innerHTML = '<tr><td colspan="5" style="color:#6b7280">No bookings yet</td></tr>';
+    }
+
+    function cancel(i){
+      const bookings = JSON.parse(localStorage.getItem('demoBookings') || '[]');
+      if(!confirm('Cancel this booking?')) return;
+      bookings.splice(i,1);
+      localStorage.setItem('demoBookings', JSON.stringify(bookings));
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>

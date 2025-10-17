@@ -1,0 +1,317 @@
+body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f3f4f6;
+  }
+
+  header {
+    background: #1f2937;
+    color: #fff;
+    text-align: center;
+    padding: 1.2rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    background: #374151;
+    padding: 10px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    color: #ffcc00;
+  }
+
+  section {
+    max-width: 800px;
+    background: #fff;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  input, select, button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  button {
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #1e40af;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+  }
+
+  th {
+    background-color: #1f2937;
+    color: white;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 15px;
+    background: #111827;
+    color: white;
+    margin-top: 30px;
+    font-size: 14px;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f3f4f6;
+  }
+
+  header {
+    background-color: #111827;
+    color: #ffcc00;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    background-color: #1f2937;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: #ffcc00;
+    text-decoration: underline;
+  }
+
+  section {
+    max-width: 900px;
+    background: #fff;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    color: #1f2937;
+    margin-bottom: 10px;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+  }
+
+  th {
+    background: #1f2937;
+    color: white;
+  }
+
+  input, select, button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #1e3a8a;
+  }
+
+  .footer {
+    text-align: center;
+    background-color: #111827;
+    color: #fff;
+    padding: 15px;
+    margin-top: 30px;
+  }
+
+  ul.menu {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul.menu li {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .App {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  background-color: #222;
+  color: #fff;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar nav a {
+  color: white;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar nav a:hover {
+  color: #ffcc00;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+}
+
+.home-container {
+  text-align: center;
+  background-color: #f7f7f7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-header {
+  background-color: #ffcc00;
+  padding: 30px 0;
+  color: #222;
+  border-bottom: 3px solid #222;
+}
+
+.home-header h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.nav-section {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 50px auto;
+  max-width: 1000px;
+}
+
+.nav-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 280px;
+  transition: 0.3s;
+}
+
+.nav-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.nav-card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+}
+
+.nav-btn {
+  display: inline-block;
+  background-color: #ffcc00;
+  color: #000;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+.home-footer {
+  margin-top: auto;
+  padding: 20px;
+  background-color: #222;
+  color: #fff;
+}

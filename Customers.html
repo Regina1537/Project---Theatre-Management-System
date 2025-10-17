@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Customers — Theatre Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:system-ui,Arial;background:#f6f7fb;margin:0;padding:18px}
+    .wrap{display:flex;gap:16px}
+    .left{flex:1}
+    .card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid #f2f4f7}
+    button{padding:6px 8px;border-radius:6px;border:0;background:#2b6cb0;color:#fff;cursor:pointer}
+    input{width:100%;padding:8px;border-radius:6px;border:1px solid #e5e7eb}
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div><a href="index.html">← Dashboard</a></div>
+    <h2 style="margin:0">Customers</h2>
+  </div>
+
+  <div class="wrap">
+    <section class="left card">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th></th></tr></thead>
+        <tbody id="customer-list"></tbody>
+      </table>
+    </section>
+
+    <aside style="width:320px">
+      <div class="card">
+        <h4>Add / Edit Customer</h4>
+        <label>Name</label>
+        <input id="name" placeholder="Ravi Kumar" />
+        <label>Email</label>
+        <input id="email" placeholder="ravi@example.com" />
+        <label>Phone</label>
+        <input id="phone" placeholder="98765xxxxx" />
+        <button id="save" style="width:100%;margin-top:10px">Save</button>
+        <div id="status" style="margin-top:8px;color:green"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Demo customers stored in localStorage
+    const key = 'demoCustomers';
+    let customers = JSON.parse(localStorage.getItem(key) || '[]');
+
+    const listEl = document.getElementById('customer-list');
+    function render(){
+      listEl.innerHTML = '';
+      customers.forEach((c, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${c.name}</td><td>${c.email}</td><td>${c.phone||''}</td>
+          <td>
+            <button onclick="edit(${idx})">Edit</button>
+            <button onclick="del(${idx})" style="background:#ef4444;margin-left:6px">Delete</button>
+          </td>`;
+        listEl.appendChild(tr);
+      });
+    }
+
+    window.edit = function(i){
+      const c = customers[i];
+      document.getElementById('name').value = c.name;
+      document.getElementById('email').value = c.email;
+      document.getElementById('phone').value = c.phone||'';
+      document.getElementById('save').dataset.edit = i;
+    };
+
+    window.del = function(i){
+      if(!confirm('Delete this customer?')) return;
+      customers.splice(i,1);
+      localStorage.setItem(key, JSON.stringify(customers));
+      render();
+    };
+
+    document.getElementById('save').addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if(!name || !email){ alert('Name and email required'); return; }
+      const edit = document.getElementById('save').dataset.edit;
+      if(edit !== undefined){
+        customers[edit] = { name, email, phone };
+        delete document.getElementById('save').dataset.edit;
+        document.getElementById('status').textContent = 'Updated';
+      } else {
+        customers.push({ name, email, phone });
+        document.getElementById('status').textContent = 'Added';
+      }
+      localStorage.setItem(key, JSON.stringify(customers));
+      render();
+      // clear form
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('phone').value = '';
+      setTimeout(()=>document.getElementById('status').textContent='',1500);
+    });
+
+    // seed demo
+    if(customers.length===0){
+      customers = [
+        {name:'Ravi Kumar', email:'ravi@example.com', phone:'9876543210'},
+        {name:'Anita Sharma', email:'anita@example.com', phone:'9123456780'}
+      ];
+      localStorage.setItem(key, JSON.stringify(customers));
+    }
+
+    render();
+  </script>
+</body>
+</html>

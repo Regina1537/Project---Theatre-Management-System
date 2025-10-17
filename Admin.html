@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin — Theatre Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:system-ui,Arial;background:#f6f7fb;margin:0;padding:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    small{color:#6b7280}
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div><a href="index.html">← Dashboard</a></div>
+    <h2 style="margin:0">Admin</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <small>System health</small>
+      <div style="font-size:20px;font-weight:700;margin-top:6px">OK</div>
+    </div>
+    <div class="card">
+      <small>Pending bookings</small>
+      <div style="font-size:20px;font-weight:700;margin-top:6px" id="pending">2</div>
+    </div>
+    <div class="card">
+      <small>Last backup</small>
+      <div style="font-size:14px;margin-top:6px" id="backup">—</div>
+    </div>
+    <div class="card">
+      <small>Admin actions</small>
+      <div style="margin-top:8px">
+        <button onclick="runBackup()" style="padding:8px 10px;border-radius:8px;background:#2b6cb0;color:#fff;border:0">Run backup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('backup').textContent = new Date().toLocaleString();
+    function runBackup(){
+      alert('Backup simulated — integrate with server-side script.');
+      document.getElementById('backup').textContent = new Date().toLocaleString();
+    }
+  </script>
+</body>
+</html>

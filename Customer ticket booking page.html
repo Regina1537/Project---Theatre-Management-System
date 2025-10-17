@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatre Management System - Ticket Booking</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #165510, #7597de);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .booking-container {
+      background-color: #fff;
+      width: 420px;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2b1055;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s ease;
+      font-size: 15px;
+    }
+
+    input:focus, select:focus {
+      border-color: #2b1055;
+      box-shadow: 0 0 4px #2b1055;
+    }
+
+    button {
+      width: 100%;
+      background-color: #2b1055;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #4a19a6;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+    }
+
+    .error-message {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="booking-container">
+    <h2>Book Your Ticket 🎟️</h2>
+    <form id="bookingForm">
+      <div class="form-group">
+        <label for="customerName">Full Name</label>
+        <input type="text" id="customerName" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email ID</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="showName">Select Show</label>
+        <select id="showName" required>
+          <option value="">-- Choose a Show --</option>
+          <option value="Romeo and Juliet">Romeo and Juliet</option>
+          <option value="The Phantom of the Opera">The Phantom of the Opera</option>
+          <option value="Les Misérables">Les Misérables</option>
+          <option value="Hamilton">Hamilton</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Show Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="tickets">Number of Tickets</label>
+        <input type="number" id="tickets" min="1" max="10" placeholder="Enter number of tickets" required>
+      </div>
+
+      <button type="submit">Book Now</button>
+
+      <p class="success-message" id="successMsg">✅ Booking Successful!</p>
+      <p class="error-message" id="errorMsg">❌ Failed to book ticket. Try again.</p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const bookingData = {
+        name: document.getElementById("customerName").value,
+        email: document.getElementById("email").value,
+        showName: document.getElementById("showName").value,
+        date: document.getElementById("date").value,
+        tickets: document.getElementById("tickets").value
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bookingData)
+        });
+
+        if (res.ok) {
+          document.getElementById("successMsg").style.display = "block";
+          document.getElementById("errorMsg").style.display = "none";
+          document.getElementById("bookingForm").reset();
+        } else {
+          document.getElementById("errorMsg").style.display = "block";
+          document.getElementById("successMsg").style.display = "none";
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("errorMsg").style.display = "block";
+      }
+    });
+  </script>
+
+</body>
+</html>
